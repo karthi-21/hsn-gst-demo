@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import {
-  calculateInvoiceTotals, generateGSTR1Summary, groupItemsByTaxRate,
+  generateGSTR1Summary, groupItemsByTaxRate,
   exportToCSV, exportToJSON, getHsnByExactCodeWithRate,
   type InvoiceLineItem
 } from 'hsn-code-package'
 import { Plus, Trash2, Download, FileJson } from 'lucide-react'
 import CodeSnippet from '../components/CodeSnippet'
+import { computeInvoiceTotals } from '../lib/invoice'
 
 interface LineItem extends InvoiceLineItem {
   id: number
@@ -52,7 +53,7 @@ export default function InvoiceBuilder() {
     }))
   }
 
-  const totals = calculateInvoiceTotals(items, isInterState)
+  const totals = computeInvoiceTotals(items, isInterState)
   const gstr1 = generateGSTR1Summary(items.map(i => ({ ...i, isInterState })))
   const grouped = groupItemsByTaxRate(items)
 
@@ -105,7 +106,7 @@ export default function InvoiceBuilder() {
       {/* Invoice Tab */}
       {activeTab === 'invoice' && (
         <div className="space-y-4">
-          <CodeSnippet code={`calculateInvoiceTotals(items, ${isInterState})\n// isInterState: ${isInterState} → ${isInterState ? 'IGST' : 'CGST + SGST'}`} />
+          <CodeSnippet code={`// total each line with the package, then sum\nitems.map(i => calculateGSTBreakdown(i.taxableValue, i.gstRate, {\n  isInterState: ${isInterState}, cessRate: i.cessRate\n}))\n// isInterState: ${isInterState} → ${isInterState ? 'IGST' : 'CGST + SGST'}`} />
 
           {/* Line items */}
           <div className="card overflow-hidden">

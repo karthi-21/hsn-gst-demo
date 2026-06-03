@@ -1,8 +1,9 @@
 import { useState, useMemo } from 'react'
 import {
   getHsnByExactCodeWithRate, calculateGSTBreakdown,
-  calculateInvoiceTotals, getApplicableTaxType, generateGSTR1Summary,
+  getApplicableTaxType, generateGSTR1Summary,
 } from 'hsn-code-package'
+import { computeInvoiceTotals } from '../lib/invoice'
 import {
   Shirt, Cpu, Pill, Plus, Minus, Trash2, ShoppingCart,
   Sparkles, Receipt, ArrowRight, Zap, X, Code2,
@@ -89,9 +90,9 @@ export default function ShopPOS() {
       })
   }, [cart])
 
-  // Invoice totals via the package.
+  // Invoice totals — composes the package's calculateGSTBreakdown + applyRoundOffRules.
   const totals = useMemo(() =>
-    calculateInvoiceTotals(
+    computeInvoiceTotals(
       cartLines.map(l => ({
         taxableValue: l.product.price * l.qty,
         gstRate: l.gstRate,
@@ -361,8 +362,9 @@ export default function ShopPOS() {
 
               {showTrace && (
                 <div className="code-block text-[10px] leading-relaxed mb-2">
-                  <div className="text-gray-500">{'// one call computes the whole invoice'}</div>
-                  <div><span className="text-blue-400">calculateInvoiceTotals</span>(items, <span className="text-purple-400">{String(isInterState)}</span>)</div>
+                  <div className="text-gray-500">{'// each line totalled by the package, then summed'}</div>
+                  <div><span className="text-blue-400">calculateGSTBreakdown</span>(value, rate, {'{'} isInterState: <span className="text-purple-400">{String(isInterState)}</span>, cessRate {'}'})</div>
+                  <div><span className="text-blue-400">applyRoundOffRules</span>(subtotal)</div>
                 </div>
               )}
 
@@ -378,7 +380,7 @@ export default function ShopPOS() {
               {totals.totalCess > 0 && <Row label="Cess" value={inr(totals.totalCess)} sub />}
               <Row label="Total Tax" value={inr(totals.totalTax)} />
               {totals.roundOff !== 0 && (
-                <Row label="Round Off" value={(totals.roundOff >= 0 ? '+' : '') + inr(totals.roundOff)} sub />
+                <Row label="Round Off" value={(totals.roundOff >= 0 ? '+' : '−') + inr(Math.abs(totals.roundOff))} sub />
               )}
               <div className="border-t border-gray-700 pt-2 flex items-center justify-between">
                 <span className="font-semibold text-white">Grand Total</span>
