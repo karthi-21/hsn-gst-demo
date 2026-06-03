@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.npmjs.com)",
+      "Bash(npm info *)",
+      "Bash(npm pack *)"
+    ]
+  }
+}
