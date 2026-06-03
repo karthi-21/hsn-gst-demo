@@ -108,6 +108,7 @@ The package's `calculateInvoiceTotals` does `roundOff = applyRoundOffRules(grand
 
 - npm: https://www.npmjs.com/package/hsn-code-package
 - Repo: https://github.com/karthi-21/HSN-Code-Package
+- Author: [Karthikeyan](https://karthi-21.com/) ([@karthi-21](https://github.com/karthi-21))
 
 > GST rates are mapped at chapter granularity for developer convenience — verify against the official CBIC notification for legal/billing use.
 
