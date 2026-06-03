@@ -2,6 +2,8 @@
 
 > An interactive demo & living documentation site for the [`hsn-code-package`](https://www.npmjs.com/package/hsn-code-package) npm package — built as workflows, not walls of text.
 
+**🔗 Live demo → [hsn-gst-demo.karthi-21.com](https://hsn-gst-demo.karthi-21.com/)**
+
 Every page runs the package **live in your browser**: HSN/SAC lookup, GST rate detection, CGST/SGST/IGST math, GSTIN/PAN validation, invoicing, and export — all driven by `hsn-code-package` and nothing else. No backend, no API calls.
 
 ---
