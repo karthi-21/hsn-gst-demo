@@ -2,11 +2,12 @@ import { Outlet, NavLink, useLocation } from 'react-router-dom'
 import { useState } from 'react'
 import {
   Package, Search, Calculator, FileText, ShieldCheck,
-  Layers, Download, Menu, X, ExternalLink, ChevronRight
+  Layers, Download, Menu, X, ExternalLink, ChevronRight, Store
 } from 'lucide-react'
 
 const nav = [
   { to: '/',              icon: Package,     label: 'Overview'        },
+  { to: '/shop',          icon: Store,       label: 'Shop & Billing', highlight: true },
   { to: '/hsn',           icon: Search,      label: 'HSN Explorer'    },
   { to: '/gst-calculator',icon: Calculator,  label: 'GST Calculator'  },
   { to: '/invoice',       icon: FileText,    label: 'Invoice Builder' },
@@ -46,7 +47,7 @@ export default function Layout() {
 
         {/* Nav */}
         <nav className="flex-1 overflow-y-auto py-3 px-2 space-y-0.5">
-          {nav.map(({ to, icon: Icon, label }) => (
+          {nav.map(({ to, icon: Icon, label, highlight }) => (
             <NavLink
               key={to}
               to={to}
@@ -56,12 +57,15 @@ export default function Layout() {
                 `flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors ${
                   isActive
                     ? 'bg-blue-600/20 text-blue-400 font-medium'
-                    : 'text-gray-400 hover:text-gray-200 hover:bg-gray-800'
+                    : highlight
+                      ? 'text-amber-300/90 hover:text-amber-200 hover:bg-gray-800'
+                      : 'text-gray-400 hover:text-gray-200 hover:bg-gray-800'
                 }`
               }
             >
               <Icon size={15} />
               {label}
+              {highlight && <span className="ml-auto text-[9px] px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-medium">demo</span>}
             </NavLink>
           ))}
         </nav>

@@ -3,3 +3,4 @@ dist
 .vite
 *.tgz
 .mcp-web-inspector
+*.tsbuildinfo

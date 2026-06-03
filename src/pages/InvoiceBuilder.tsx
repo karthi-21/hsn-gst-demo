@@ -184,7 +184,7 @@ export default function InvoiceBuilder() {
                     {r.igstRate !== undefined && <span className="badge-amber">IGST {r.igstRate}%</span>}
                     {r.cgstRate !== undefined && <span className="badge-blue">CGST {r.cgstRate}%</span>}
                     {r.sgstRate !== undefined && <span className="badge-blue">SGST {r.sgstRate}%</span>}
-                    {r.notificationRef && <span className="badge-purple text-[10px]">{r.notificationRef}</span>}
+                    {r.effectiveFrom && <span className="badge-purple text-[10px]">w.e.f. {r.effectiveFrom}</span>}
                   </div>
                 </div>
               ) : hsnLookup ? <div className="text-xs text-red-400 self-center">Code not found</div> : null

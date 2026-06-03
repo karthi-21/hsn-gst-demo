@@ -28,7 +28,7 @@ export default function BulkExport() {
   const csvData: HsnCode[] = csvSource === 'search'
     ? searchHsn(csvQuery, { limit: csvLimit })
     : getHsnByRateSlabs(csvSlab).slice(0, csvLimit)
-  const csvOut = exportToCSV(csvData, { delimiter: csvDelimiter })
+  const csvOut = exportToCSV(csvData as unknown as Record<string, unknown>[], { delimiter: csvDelimiter })
 
   // JSON export
   const [jsonSource, setJsonSource] = useState<'search'|'slab'>('search')

@@ -6,7 +6,7 @@ import {
 } from 'hsn-code-package'
 import {
   Search, Calculator, FileText, ShieldCheck, Layers,
-  Download, ArrowRight, Zap, Database, CheckCircle2
+  Download, ArrowRight, Zap, Database, CheckCircle2, Store, Sparkles
 } from 'lucide-react'
 import CodeSnippet from '../components/CodeSnippet'
 
@@ -150,6 +150,37 @@ const v = validateGSTIN('27AAPFU0939F1ZV')
           </div>
         )}
       </div>
+
+      {/* Highlight: Shop & Billing demo */}
+      <Link
+        to="/shop"
+        className="block card p-6 bg-gradient-to-br from-amber-600/15 via-gray-900 to-blue-600/10 border-amber-700/40 hover:border-amber-600/60 transition-all group relative overflow-hidden"
+      >
+        <div className="absolute top-0 right-0 text-[120px] leading-none opacity-10 -mt-6 -mr-2 select-none">🧾</div>
+        <div className="relative">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="badge-amber"><Sparkles size={10} /> Featured Demo</span>
+            <span className="badge-blue">3 shops · 41 products</span>
+          </div>
+          <h2 className="text-2xl font-bold text-white mb-2 flex items-center gap-2">
+            <Store size={22} className="text-amber-400" />
+            Interactive Shop & Billing
+          </h2>
+          <p className="text-sm text-gray-300 max-w-2xl leading-relaxed mb-4">
+            A working point-of-sale across a <span className="text-rose-300">clothing</span>, <span className="text-blue-300">electronics</span> and <span className="text-emerald-300">pharmacy</span> shop.
+            Add products to the cart and watch GST <span className="text-white font-medium">auto-detect from each HSN code</span> — CGST/SGST/IGST,
+            cess, round-off and a live GSTR-1 summary, all computed by the package.
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            {['getHsnByExactCodeWithRate', 'calculateInvoiceTotals', 'getApplicableTaxType', 'generateGSTR1Summary'].map(f => (
+              <span key={f} className="font-mono text-[10px] bg-black/40 border border-white/10 px-1.5 py-0.5 rounded text-gray-400">{f}</span>
+            ))}
+            <span className="ml-auto flex items-center gap-1 text-sm text-amber-300 font-medium group-hover:gap-2 transition-all">
+              Open demo <ArrowRight size={15} />
+            </span>
+          </div>
+        </div>
+      </Link>
 
       {/* Live search */}
       <div className="card p-5">
