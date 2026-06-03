@@ -15,17 +15,47 @@ export default function CodeSnippet({ code, lang = 'js' }: Props) {
     setTimeout(() => setCopied(false), 1500)
   }
 
-  // Simple syntax highlight for JS
-  const highlighted = code
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/(\/\/.*)/g, '<span class="text-gray-500">$1</span>')
-    .replace(/('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`)/g, '<span class="text-amber-300">$1</span>')
-    .replace(/\b(const|let|var|import|from|export|default|return|function|if|else|true|false|null|undefined)\b/g, '<span class="text-purple-400">$1</span>')
-    .replace(/\b(require|hsn)\b/g, '<span class="text-blue-400">$1</span>')
-    .replace(/→.*$/gm, (m) => `<span class="text-emerald-400">${m}</span>`)
-    .replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="text-orange-300">$1</span>')
+  // Tokenise line-by-line so later passes don't corrupt span attributes.
+  const escHtml = (s: string) =>
+    s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+  const highlightLine = (line: string): string => {
+    // Comments win immediately — escape and colour the whole line tail
+    const commentIdx = line.search(/\/\//)
+    if (commentIdx !== -1) {
+      const before = line.slice(0, commentIdx)
+      const comment = line.slice(commentIdx)
+      return highlightLine(before) + `<span class="text-gray-500">${escHtml(comment)}</span>`
+    }
+    // Result lines (→) colour the whole line
+    if (/→/.test(line)) return `<span class="text-emerald-400">${escHtml(line)}</span>`
+
+    // Tokenise by quoted strings first so inner replacements don't touch them
+    const parts: string[] = []
+    const strPattern = /('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`)/g
+    let last = 0, m: RegExpExecArray | null
+    while ((m = strPattern.exec(line)) !== null) {
+      parts.push(line.slice(last, m.index))   // non-string segment
+      parts.push('\x00STRING\x00' + m[0])      // string token (prefixed)
+      last = m.index + m[0].length
+    }
+    parts.push(line.slice(last))
+
+    const processCode = (seg: string) =>
+      escHtml(seg)
+        .replace(/\b(const|let|var|import|from|export|default|return|function|if|else|true|false|null|undefined|type|interface)\b/g,
+          '<span class="text-purple-400">$1</span>')
+        .replace(/\b(require|hsn)\b/g, '<span class="text-blue-400">$1</span>')
+
+    return parts.map(p => {
+      if (p.startsWith('\x00STRING\x00')) {
+        return `<span class="text-amber-300">${escHtml(p.slice('\x00STRING\x00'.length))}</span>`
+      }
+      return processCode(p)
+    }).join('')
+  }
+
+  const highlighted = code.split('\n').map(highlightLine).join('\n')
 
   return (
     <div className="relative group">
